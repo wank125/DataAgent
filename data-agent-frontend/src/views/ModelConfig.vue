@@ -194,6 +194,7 @@
               <el-option label="Qwen" value="qwen" />
               <el-option label="OpenAI" value="openai" />
               <el-option label="Siliconflow" value="siliconflow" />
+              <el-option label="LM Studio" value="llmstudio" />
               <el-option label="Custom" value="custom" />
             </el-select>
           </el-form-item>
@@ -212,12 +213,12 @@
             />
           </el-form-item>
 
-          <el-form-item label="API密钥" prop="apiKey" :required="formData.provider !== 'custom'">
+          <el-form-item label="API密钥" prop="apiKey" :required="formData.provider !== 'custom' && formData.provider !== 'llmstudio'">
             <el-input
               v-model="formData.apiKey"
               type="password"
               show-password
-              :placeholder="formData.provider === 'custom' ? '可选填' : '请输入API密钥'"
+              :placeholder="(formData.provider === 'custom' || formData.provider === 'llmstudio') ? '可选填' : '请输入API密钥'"
             />
           </el-form-item>
 
@@ -382,6 +383,7 @@
         qwen: 'https://dashscope.aliyuncs.com/compatible-mode',
         openai: 'https://api.openai.com',
         siliconflow: 'https://api.siliconflow.cn',
+        llmstudio: 'http://127.0.0.1:1234',
         custom: '', // 自定义提供商不设置默认API地址
       };
 
@@ -400,7 +402,7 @@
         apiKey: [
           {
             validator: (_rule, value, callback) => {
-              if (formData.value.provider === 'custom') {
+              if (formData.value.provider === 'custom' || formData.value.provider === 'llmstudio') {
                 callback();
               } else if (!value || value.trim() === '') {
                 callback(new Error('请输入API密钥'));
@@ -627,6 +629,7 @@
           qwen: 'warning',
           openai: 'primary',
           siliconflow: 'danger',
+          llmstudio: 'info',
           custom: 'info',
         };
         return typeMap[provider] || 'info';
